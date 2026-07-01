@@ -1,0 +1,218 @@
+/* Configurações Gerais e Reset de Margens */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6; /* Fundo base para caso a imagem não carregue */
+    color: #333;
+    line-height: 1.8;
+}
+
+/* Regra Crítica: Margens laterais superiores a 15% (Definido 18%) */
+.container {
+    padding: 60px 18%; /* Espaçamento superior/inferior aumentado para respiro */
+}
+
+/* Logotipo e Menu Superior (Navbar) */
+header {
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 18%; /* Alinhado com a margem lateral do container */
+}
+
+.logo a {
+    font-size: 26px;
+    font-weight: bold;
+    color: #007b83; /* Cor primária */
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: #007b83;
+}
+
+/* Banner de Cabeçalho com Imagem e Sobreposição (Overlay) */
+.banner {
+    /* Imagem de fundo: Uma seringa e ampolas em um ambiente clínico moderno.
+       Estamos usando uma imagem do Unsplash para garantir qualidade e licença.
+       URL da imagem: https://unsplash.com/photos/a-close-up-of-syringes-and-vials-on-a-counter-iR8WbH1a6Rk
+    */
+    background-image: linear-gradient(to bottom, rgba(0, 123, 131, 0.9), rgba(0, 194, 203, 0.7)),
+                      url('https://images.unsplash.com/photo-1631557008130-f8a15668e1a7?q=80&w=2000&auto=format&fit=crop');
+    
+    background-size: cover; /* Faz a imagem cobrir todo o banner */
+    background-position: center; /* Centraliza a imagem */
+    background-attachment: fixed; /* Efeito Parallax: a imagem fica fixa ao rolar (opcional) */
+    
+    color: white; /* Garante que o texto seja branco para contrastar com o fundo escuro */
+    text-align: center;
+    padding: 130px 20px; /* Aumentado para dar mais impacto visual */
+}
+
+.banner h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3); /* Sombra no texto para leitura perfeita */
+}
+
+.banner p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.95;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Estilização das Seções de Conteúdo */
+section {
+    background: white;
+    padding: 60px; /* Aumentado para dar mais espaço interno */
+    border-radius: 12px; /* Cantos mais arredondados */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06); /* Sombra mais suave e espalhada */
+    margin-bottom: 50px;
+}
+
+h2 {
+    color: #007b83;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #00c2cb; /* Borda mais grossa */
+    padding-bottom: 12px;
+    font-size: 2.5rem;
+}
+
+h3 {
+    color: #005a60;
+    margin: 35px 0 15px 0;
+    font-size: 1.8rem;
+}
+
+p {
+    margin-bottom: 25px;
+    text-align: justify;
+    text-indent: 25px;
+    font-size: 1.1rem;
+}
+
+/* Estilização das Listas */
+ul, ol {
+    margin-left: 40px;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+/* Estilização do Botão para a Próxima Página */
+.btn-proximo {
+    display: inline-block;
+    background-color: #007b83;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.3s, transform 0.2s; /* Adicionada animação de hover */
+}
+
+.btn-proximo:hover {
+    background-color: #005a60;
+    transform: translateY(-2px); /* Efeito de elevação ao passar o mouse */
+}
+
+/* Rodapé Profissional */
+footer {
+    background-color: #1a1a1a; /* Fundo cinza quase preto */
+    color: #cccccc; /* Texto cinza claro */
+    text-align: center;
+    padding: 60px 20px; /* Aumentado para dar mais presença */
+    margin-top: 80px;
+    border-top: 5px solid #007b83; /* Borda superior colorida */
+}
+
+footer p {
+    font-size: 1.0rem;
+    margin-bottom: 10px;
+    text-align: center;
+    text-indent: 0;
+    color: #cccccc;
+}
+
+footer strong {
+    color: #ffffff; /* Garante que o nome e a instituição fiquem em branco */
+}
+
+/* Responsividade: Adaptação para Celulares e Tablets */
+@media (max-width: 1024px) {
+    .container, .nav-bar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-bar {
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+    
+    .nav-menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .banner {
+        padding: 80px 20px;
+    }
+
+    .banner h1 {
+        font-size: 2.5rem;
+    }
+
+    .banner p {
+        font-size: 1.2rem;
+    }
+
+    section {
+        padding: 40px 20px;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
